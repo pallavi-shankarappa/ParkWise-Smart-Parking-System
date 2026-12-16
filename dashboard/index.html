@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>ParkWise | Smart Parking Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">P</span><span><strong>ParkWise</strong><small>SMART PARKING</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link" href="#slots"><span class="nav-icon">▤</span> Parking slots</a>
+        <a class="nav-link" href="#activity"><span class="nav-icon">◷</span> Activity log</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <div class="connection-heading"><span class="status-dot demo" id="sidebarDot"></span><span id="sidebarConnection">Not connected</span></div>
+          <p id="sidebarMessage">Connect your Arduino Uno using USB to receive live parking updates.</p>
+          <span class="connection-tag">ARDUINO UNO · USB SERIAL</span>
+        </div>
+        <div class="profile"><div class="avatar">SP</div><div><strong>Smart Parking</strong><small>Project dashboard</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">PARKING MANAGEMENT / OVERVIEW</div>
+          <h1>Parking overview</h1>
+          <p class="subheading">Monitor your parking space at a glance.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="live-pill" id="connectionPill"><span class="status-dot demo" id="connectionDot"></span><span id="connectionText">DISCONNECTED</span></div>
+          <button class="connect-button" id="connectButton">Connect Arduino</button>
+          <div class="date-chip" id="currentDate">Today</div>
+        </div>
+      </header>
+
+      <section class="metric-grid" aria-label="Parking summary">
+        <article class="metric-card"><div class="metric-top"><span>Total capacity</span><span class="metric-icon purple">▦</span></div><div class="metric-value" id="totalSlots">04</div><div class="metric-foot">Parking spaces configured</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Available slots</span><span class="metric-icon green">✓</span></div><div class="metric-value" id="availableSlots">04</div><div class="metric-foot"><span class="tiny-dot green-bg"></span> Ready for a vehicle</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Occupied slots</span><span class="metric-icon orange">▰</span></div><div class="metric-value" id="occupiedSlots">00</div><div class="metric-foot"><span class="tiny-dot orange-bg"></span> Currently in use</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Occupancy rate</span><span class="metric-icon blue">◉</span></div><div class="metric-value"><span id="occupancyRate">0</span><small>%</small></div><div class="progress-track"><div class="progress-fill" id="occupancyBar" style="width:0%"></div></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel parking-panel" id="slots">
+          <div class="panel-header"><div><h2>Parking layout</h2><p>Live status received from Arduino</p></div><div class="legend"><span><i class="legend-dot available"></i> Available</span><span><i class="legend-dot occupied"></i> Occupied</span></div></div>
+          <div class="parking-lot">
+            <div class="lot-label"><span>ENTRY LANE</span><span class="lane-line"></span><span>EXIT LANE</span></div>
+            <div class="slot-grid" id="slotGrid"></div>
+            <div class="road"><span>⇧</span><span>VEHICLE MOVEMENT LANE</span><span>⇧</span></div>
+          </div>
+          <div class="slot-note"><span class="status-dot"></span> <span id="slotNote">Waiting for Arduino status.</span></div>
+        </article>
+
+        <article class="panel gate-panel">
+          <div class="panel-header"><div><h2>Gate status</h2><p>Physical entrance barrier</p></div><span class="gate-status closed" id="gateStatus">CLOSED</span></div>
+          <div class="gate-visual"><div class="gate-post"><div class="gate-light" id="gateLight"></div></div><div class="gate-arm-wrap" id="gateArmWrap"><div class="gate-arm"></div></div><div class="gate-ground"></div><div class="gate-caption" id="gateCaption">Waiting for Arduino</div></div>
+          <div class="gate-info"><div><span class="info-label">Controller</span><strong>SG90 Servo</strong></div><div><span class="info-label">Control mode</span><strong>Arduino automatic</strong></div></div>
+          <p class="helper-text">The Arduino controls the physical servo. This dashboard displays the gate status reported by Arduino.</p>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel activity-panel" id="activity"><div class="panel-header"><div><h2>Recent activity</h2><p>Vehicle events received from Arduino</p></div><button class="text-button" id="clearActivity">Clear log</button></div><div class="activity-list" id="activityList"><div class="empty-state">No activity received yet.</div></div></article>
+        <article class="panel demo-panel">
+          <div class="panel-header"><div><h2>Testing</h2><p>Frontend preview controls</p></div><span class="demo-badge">OPTIONAL</span></div>
+          <p class="demo-description">Use these only while disconnected to preview the interface. They do not control your hardware.</p>
+          <div class="demo-buttons"><button class="action-button enter" id="simulateEntry"><span>↓</span> Preview vehicle entry</button><button class="action-button exit" id="simulateExit"><span>↑</span> Preview vehicle exit</button></div>
+          <div class="demo-foot"><span class="status-dot demo"></span> <span id="demoNote">Preview mode is available while disconnected.</span></div>
+        </article>
+      </section>
+      <footer class="footer"><span>© 2026 ParkWise Smart Parking</span><span>Arduino Uno · USB serial · 9600 baud</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
